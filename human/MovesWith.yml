@@ -1,0 +1,10 @@
+extends: existence
+message: "'%s': say which map acts on what and what it does ('is scaled by', 'is sent to', 'transforms by'), not that something 'moves'."
+level: warning
+scope: ~blockquote
+ignorecase: true
+nonword: true
+tokens:
+  # "a direction moves with the objectives", "a weight moves the other way", "moves by diag(a)",
+  # "t_0 moves like every other point"; spares literal motion such as "moving along an edge"
+  - '\bmov(?:es|ed|ing|e) (?:with|against|the other way|like|by)\b'

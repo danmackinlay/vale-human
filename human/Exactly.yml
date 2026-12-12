@@ -1,0 +1,7 @@
+extends: occurrence
+message: "Use “exactly” or “precisely” no more than twice per document (%s occurrences); more signposting than that implies this document is default vibes and bullshit."
+level: warning
+scope: raw
+ignorecase: true
+max: 2
+token: '\b(?:exactly|precisely)\b'

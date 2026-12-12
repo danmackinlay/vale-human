@@ -1,0 +1,18 @@
+extends: existence
+message: "Possible slop: '%s'. Fine as a technical term; banned as an importance- or reality-claim. Check intent."
+level: suggestion
+scope: ~blockquote
+ignorecase: true
+nonword: false
+tokens:
+  - critical
+  - crucial
+  - really
+  - the real \w+
+  - is real\b
+  - are real\b
+  - harness
+  - landscape
+  - fascinating
+  - exactly
+  - precisely

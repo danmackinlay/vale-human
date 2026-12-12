@@ -1,0 +1,21 @@
+# Family 4 of _voices/slop_patterns.md — "Narrate-your-own-interest".
+#
+# The writer performs a recurring personal fascination to flag that a claim
+# matters, instead of making the claim carry itself. "The distinction I keep
+# coming back to is X" asserts nothing about X that "X" does not already say.
+#
+# Only the "keep coming back to" construction and its synonym-swapped variants
+# are mechanical enough to lint. The rest of Family 4 ("what really gets me:",
+# "the bit that'd make me sit up:") is taste-level and stays with the
+# dan-voice / slop-hunter pass.
+extends: existence
+message: "Narrate-your-own-interest: '%s'. Performing a recurring fascination to flag importance — state the claim on its own."
+level: warning
+scope: ~blockquote
+ignorecase: true
+nonword: false
+tokens:
+  - 'I keep (coming|going) back to'
+  - 'I keep returning to'
+  - 'I find myself (coming back|going back|returning|drawn back) to'
+  - '(that|which) I keep (coming|going) back to'

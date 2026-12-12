@@ -1,0 +1,7 @@
+extends: existence
+message: "Colon in heading. A heading is a label, not a sentence. Just say what the section is about."
+level: warning
+scope: heading
+nonword: true
+tokens:
+  - ':\s'

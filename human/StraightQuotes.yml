@@ -1,0 +1,7 @@
+extends: existence
+message: "Type a curly quote (’ ‘ “ ”) in prose, not a straight one: smart-quote filters misfire next to maths."
+level: error
+scope: text
+nonword: true
+tokens:
+  - "['\"]"

@@ -1,0 +1,13 @@
+extends: existence
+message: "Sincerity-claim: '%s'. Report what you found; don't vouch for its reality. Cut it."
+level: warning
+scope: ~blockquote
+ignorecase: true
+nonword: false
+tokens:
+  - honestly
+  - to be honest
+  - the honest answer is
+  - to be frank
+  - genuine
+  - genuinely

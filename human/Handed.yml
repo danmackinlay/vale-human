@@ -1,0 +1,11 @@
+extends: existence
+message: "'%s': say what actually happens instead of being 'handed' something: takes as input, is applied to, is called with, is given, receives, sends."
+level: error
+scope: ~blockquote
+ignorecase: true
+nonword: true
+tokens:
+  # "a rule that can be handed utility functions", "briefs handed to other sessions"
+  - '\bhand(?:ed|ing)\b'
+  # "hand it to", "hand over the result"; the lookbehind spares "right-hand", "first-hand"
+  - '(?<![-\w])hands? (?:(?:it|them|this|that) )?(?:to|over|off|back)\b'

@@ -1,0 +1,15 @@
+extends: existence
+message: "Mode-label / lead-in: '%s'. Do the thing instead of announcing it."
+level: warning
+scope: ~blockquote
+ignorecase: true
+nonword: false
+tokens:
+  - it's worth noting that
+  - this is particularly important because
+  - i should note that
+  - but here is where
+  - now things get interesting
+  - here's the thing
+  - here's the twist
+  - the trick is

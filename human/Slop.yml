@@ -1,0 +1,28 @@
+extends: existence
+message: "AI slop: '%s' sells rather than describes. Cut it, or say *why* it matters."
+level: warning
+scope: ~blockquote
+ignorecase: true
+nonword: false
+tokens:
+  - crucial
+  - vital
+  - essential
+  - critically
+  - game-?changer
+  - paradigm shift
+  - revolutionary
+  - in today's world
+  - in an era of
+  - let's dive in
+  - let's explore
+  - let's unpack
+  - key takeaways
+  - at the end of the day
+  - not only \w+,? but
+  - reach(es|ed|ing)? for
+  - circling
+  - pok(e|es|ed|ing)
+  - sits? in
+  - sits? inside
+  - sits? (on|at|alongside|between|beside|atop|with)

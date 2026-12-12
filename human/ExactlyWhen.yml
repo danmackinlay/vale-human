@@ -1,0 +1,9 @@
+extends: existence
+message: "'%s': a Claude tic. 'X exactly/precisely when Y' is almost never a claim about exact timing — say 'when', or state the actual coincidence."
+level: warning
+scope: ~blockquote
+ignorecase: true
+nonword: false
+tokens:
+  - exactly when
+  - precisely when

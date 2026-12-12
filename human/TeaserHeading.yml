@@ -1,0 +1,8 @@
+extends: existence
+message: "Teaser heading: '%s'. Name the subject instead (for example 'Normalised profiles', not 'What the profile supplies')."
+level: warning
+scope: heading
+nonword: true
+ignorecase: false
+tokens:
+  - '^(?:What|Why|How|Which|When)\b'

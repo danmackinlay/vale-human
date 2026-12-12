@@ -1,0 +1,11 @@
+extends: existence
+message: "'%s': say what the relation is ('X is a Y', 'we treat X as Y', 'X corresponds to Y', 'we apply A to X'), not that X is 'read as' or 'read through' something. Fine for a notation gloss ('read x ≿ y as …') or for reading text or values off a figure."
+level: warning
+scope: ~blockquote
+ignorecase: true
+nonword: true
+tokens:
+  # "read it with a fixed parameter as an SWFL", "A-GPS read through @sec-unavoidable",
+  # "Sen's objection read as contravariance", "read geometrically"
+  - '\bread(?:s|ing)?\b(?:\s+\S+){0,6}?\s+(?:as|through)\b'
+  - '\bread geometrically\b'

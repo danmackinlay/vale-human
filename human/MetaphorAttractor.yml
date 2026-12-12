@@ -1,0 +1,16 @@
+extends: existence
+message: "Attractor vocabulary: '%s'. Name the actual thing — interface, boundary, join, distinction, limit; or say which constraint binds. Literal uses (a physical seam, seam carving) are fine — the rule cannot tell, so you must."
+level: warning
+scope: ~blockquote
+ignorecase: true
+nonword: false
+tokens:
+  - seam
+  - seams
+  - knob
+  - dial
+  - lever
+  - switch
+  - mask
+  - hat
+  - clothing

@@ -1,0 +1,11 @@
+extends: existence
+message: "'%s': 'X runs on Y' as a stand-in for 'X depends on / uses / needs Y'. Name the dependency. Literal uses (software on a platform, engines on fuel) are fine — the rule cannot tell, so you must."
+level: warning
+scope: ~blockquote
+ignorecase: true
+nonword: true
+tokens:
+  # Clause-final: "the properties the marvel runs on:", "which is what extraction runs on;"
+  - '\b(?:run|runs|running|ran) on *(?:[.,;:)!?]|—|–|$)'
+  # Abstract object: "the bound runs on the quantity", "the post runs on its statistic"
+  - '\b(?:run|runs|running|ran) on (?:the|a|an|its|this|that|one) (?:quantit(?:y|ies)|pairs?|propert(?:y|ies)|assumptions?|clauses?|premises?|claims?|statistics?|facts?|beliefs?|distinctions?|conditions?|ideas?|intuitions?)\b'
