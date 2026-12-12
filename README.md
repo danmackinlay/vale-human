@@ -3,30 +3,45 @@
 A [Vale](https://vale.sh) style for technical prose written by a person, not a marketing department.
 It flags sales language, verbal tics common in AI-assisted drafts, teaser headings, and a few habits that hide what a sentence means.
 
-## Use
+## Install in a new repository
 
-Add the package to your project’s `.vale.ini` and sync it:
+1. Install Vale 3.18 or later (`brew install vale`; other platforms: <https://vale.sh/docs/install>).
+   Earlier versions mishandle `$$` display maths and skip the rest of the file.
+2. Create `.vale.ini` at the repository root:
 
-```ini
-StylesPath = styles
-MinAlertLevel = suggestion
-Packages = https://github.com/danmackinlay/vale-human/releases/latest/download/human.zip
+   ```ini
+   StylesPath = styles
+   MinAlertLevel = suggestion
+   Packages = https://github.com/danmackinlay/vale-human/releases/latest/download/human.zip
 
-[*.{md,qmd}]
-BasedOnStyles = human
-```
+   [formats]
+   qmd = md
 
-```sh
-vale sync
-vale your-file.md
-```
+   [*.{md,qmd}]
+   BasedOnStyles = human
+   # Quarto and Pandoc attributes such as {.callout-tip collapse="true"} are syntax, not prose.
+   TokenIgnores = (\{[.#][^{}\n]*\})
+   ```
 
-`vale sync` needs the network; ordinary `vale` runs read the local copy in `styles/human/` and work offline.
-Commit `styles/human/` if you want a fresh clone to lint offline before its first sync.
+   Drop the `[formats]` block if you don’t use Quarto.
+3. Fetch the style with `vale sync`, which writes `styles/human/`.
+4. Decide whether to commit `styles/human/`.
+   Committed, a fresh clone lints offline at once; run `vale sync` and commit again to take a new release.
+   Ignored (add `styles/human/` to `.gitignore`), each clone and CI job runs `vale sync` first, which needs the network.
+5. Lint with `vale <file>`, or `vale .` for the whole tree.
+   Two rules are errors (`Handed`, `StraightQuotes`), so `vale` exits non-zero when they fire; use `vale --no-exit` in a hook that should only warn.
 
-For Quarto, add `qmd = md` under `[formats]`, and `TokenIgnores = (\{[.#][^{}\n]*\})` so attributes such as `{.callout-tip collapse="true"}` aren’t linted as prose.
+Ordinary `vale` runs read the local copy and work offline; only `vale sync` needs the network.
 
-Turn off a rule you don’t want with, for example, `human.StraightQuotes = NO` under the file glob.
+## Adjust
+
+Under the file glob in `.vale.ini`:
+
+- turn a rule off: `human.StraightQuotes = NO` (do this if your sources rely on a smart-quotes filter);
+- change a rule’s level: `human.Handed = warning`;
+- combine with a style of your own: `BasedOnStyles = human, mystyle`, with `mystyle/` in `styles/`.
+
+Suppress a rule for a passage with `<!-- vale human.ReadAs = NO -->` … `<!-- vale human.ReadAs = YES -->`.
 
 ## Rules
 
