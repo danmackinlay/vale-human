@@ -29,7 +29,7 @@ It flags sales language, verbal tics common in AI-assisted drafts, teaser headin
    Committed, a fresh clone lints offline at once; run `vale sync` and commit again to take a new release.
    Ignored (add `styles/human/` to `.gitignore`), each clone and CI job runs `vale sync` first, which needs the network.
 5. Lint with `vale <file>`, or `vale .` for the whole tree.
-   Two rules are errors (`Handed`, `StraightQuotes`), so `vale` exits non-zero when they fire; use `vale --no-exit` in a hook that should only warn.
+   One rule is an error (`Handed`), so `vale` exits non-zero when it fires; use `vale --no-exit` in a hook that should only warn.
 
 Ordinary `vale` runs read the local copy and work offline; only `vale sync` needs the network.
 
@@ -37,7 +37,7 @@ Ordinary `vale` runs read the local copy and work offline; only `vale sync` need
 
 Under the file glob in `.vale.ini`:
 
-- turn a rule off: `human.StraightQuotes = NO` (do this if your sources rely on a smart-quotes filter);
+- turn a rule off: `human.MetaphorAttractor = NO`;
 - change a rule’s level: `human.Handed = warning`;
 - combine with a style of your own: `BasedOnStyles = human, mystyle`, with `mystyle/` in `styles/`.
 
@@ -60,7 +60,6 @@ Suppress a rule for a passage with `<!-- vale human.ReadAs = NO -->` … `<!-- v
 | `Sincerity` | warning | sincerity claims (`honestly`, `genuinely`) |
 | `Slop` | warning | words that sell instead of describe |
 | `SlopMaybe` | suggestion | words that are slop unless used technically |
-| `StraightQuotes` | error | straight quotes in prose (for sources typed with curly quotes) |
 | `TeaserHeading` | warning | headings that open with What, Why, How, Which or When |
 
 ## Release

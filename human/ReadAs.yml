@@ -7,5 +7,9 @@ nonword: true
 tokens:
   # "read it with a fixed parameter as an SWFL", "A-GPS read through @sec-unavoidable",
   # "Sen's objection read as contravariance", "read geometrically"
-  - '\bread(?:s|ing)?\b(?:\s+\S+){0,6}?\s+(?:as|through)\b'
+  # Up to five words may sit between "read" and "as", on one line and with no punctuation
+  # between them. Spared: "to-read", "read from/and/or/aloud", "such as", "as well as".
+  - '(?<!to-)\bread(?:s|ing)?\b(?! (?:from|and|or|aloud)\b)(?: +(?!as\b)[^\s.,;:!?()—]+){0,5}? +(?<!such )as\b(?! (?:well|it happens)\b)'
+  # "through" only directly after "read": "searches through", "working through" are literal
+  - '\bread(?:s|ing)? through\b'
   - '\bread geometrically\b'

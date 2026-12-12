@@ -6,6 +6,8 @@ ignorecase: true
 nonword: true
 tokens:
   # "a rule that can be handed utility functions", "briefs handed to other sessions"
-  - '\bhand(?:ed|ing)\b'
-  # "hand it to", "hand over the result"; the lookbehind spares "right-hand", "first-hand"
-  - '(?<![-\w])hands? (?:(?:it|them|this|that) )?(?:to|over|off|back)\b'
+  # the lookbehinds spare "left-handed", "even-handed", "red handed"
+  - '(?<![-\w])(?<!\bred )hand(?:ed|ing)\b'
+  # "hand it to", "hand over the result"; the lookbehinds spare "right-hand", "first-hand",
+  # and the noun: "by hand to", "lend a hand to", "their hands over"
+  - '(?<![-\w])(?<!\b(?:by|at|a|the|one|other|their|his|her|my|our|your|its) )hands? (?:(?:it|them|this|that) )?(?:to|over|off|back)\b'
