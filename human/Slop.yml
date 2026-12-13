@@ -9,8 +9,33 @@ tokens:
   - vital
   - essential
   - critically
-  - game-?changer
+  - game-?chang(er|ers|ing)
   - paradigm shift
+  # From Syntaf/vale-llm-slop (Slop.Vocabulary) and tbhb/vale-ai-tells (PromotionalPuffery),
+  # kept where they matched a test blog's recent prose and almost never its pre-2023 prose.
+  - at the intersection of
+  - in the realm of
+  - boils down to
+  - deep dive
+  - dive deep
+  - delv(e|es|ed|ing)
+  - tapestry
+  - synerg(y|ies|istic)
+  - a testament to
+  - a prime example
+  - a shining example
+  - a masterclass in
+  - widely regarded as
+  - (rapidly|ever)[- ]evolving
+  - harness(es|ing)? the power
+  - unlock(s|ing)? the (potential|power)
+  - a (hub|beacon) (of|for)
+  - vibrant (community|ecosystem|culture)
+  - treasure trove
+  - nestled
+  - silver bullet
+  - rest assured
+  - needless to say
   - revolutionary
   - in today's world
   - in an era of

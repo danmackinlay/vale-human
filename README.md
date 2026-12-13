@@ -66,7 +66,35 @@ Suppress a rule for a passage with `<!-- vale human.ReadAs = NO -->` … `<!-- v
 | `SlopMaybe` | suggestion | words that are slop unless used technically |
 | `TeaserHeading` | warning | headings that open with What, Why, How, Which or When |
 
+Some `Slop` phrases come from [vale-ai-tells](https://github.com/tbhb/vale-ai-tells) and [vale-llm-slop](https://github.com/Syntaf/vale-llm-slop).
+
+## Add five rules from vale-ai-tells
+
+[vale-ai-tells](https://github.com/tbhb/vale-ai-tells) (Tony Burns) has 137 rules for AI-assisted prose.
+Most of them also fire often on prose written before language models; these five rarely do.
+To use them alongside `human`, add a second entry to `Packages`:
+
+```ini
+Packages = https://github.com/danmackinlay/vale-human/releases/latest/download/human.zip, \
+  https://github.com/danmackinlay/vale-human/releases/latest/download/human-ai-tells.zip
+```
+
+`vale sync` then installs vale-ai-tells v1.37.0 and turns on these five rules at warning, leaving its other rules off.
+A section of your own `.vale.ini` with `BasedOnStyles =` empty still turns them off for its files.
+The counts are hits per 10,000 lines of one blog, comparing lines last changed before 2023 with lines changed from 2024 on.
+
+| Rule | Flags | Before 2023 | 2024 on |
+|---|---|---|---|
+| `ai-tells.AbstractionSubject` | an abstract noun standing in for the last sentence (`That asymmetry is the point`) | 0.1 | 0.5 |
+| `ai-tells.FigurativeLands` | `lands` for ships, merges or arrives (`once the fix lands`) | 0.0 | 2.2 |
+| `ai-tells.LabelAndExplain` | a noun-phrase label and a colon (`One gotcha: …`, `The catch: …`) | 0.3 | 5.5 |
+| `ai-tells.PointVerdict` | `X is the (whole) point` | 0.1 | 0.2 |
+| `ai-tells.SummativeAppositive` | a comma and a label noun that restate the clause (`…, a cost that …`) | 0.0 | 0.5 |
+
+The configuration is in [`human-ai-tells/.vale.ini`](human-ai-tells/.vale.ini).
+Turn one off as usual, with `ai-tells.FigurativeLands = NO` under your file glob.
+
 ## Release
 
-`make release TAG=v0.2.0` zips `human/` into `human.zip` and publishes it as a GitHub release with `gh`.
-The `latest/download` URL above always serves the newest release.
+`make release TAG=v0.2.0` zips `human/` into `human.zip` and `human-ai-tells/` into `human-ai-tells.zip`, and publishes both as a GitHub release with `gh`.
+The `latest/download` URLs above always serve the newest release.
