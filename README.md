@@ -12,6 +12,8 @@ It flags sales language, verbal tics common in AI-assisted drafts, teaser headin
    ```ini
    StylesPath = styles
    MinAlertLevel = suggestion
+   # Skip quotations: the rules’ own blockquote exclusion covers only a quote’s first paragraph.
+   SkippedScopes = script, style, pre, figure, blockquote
    Packages = https://github.com/danmackinlay/vale-human/releases/latest/download/human.zip
 
    [formats]
@@ -24,6 +26,8 @@ It flags sales language, verbal tics common in AI-assisted drafts, teaser headin
    ```
 
    Drop the `[formats]` block if you don’t use Quarto.
+   The `SkippedScopes` line adds `blockquote` to Vale’s default list, so quoted text is never linted.
+   Without it, Vale (up to 3.31 at least) lints the second and later paragraphs or list items of a quotation.
 3. Fetch the style with `vale sync`, which writes `styles/human/`.
 4. Decide whether to commit `styles/human/`.
    Committed, a fresh clone lints offline at once; run `vale sync` and commit again to take a new release.
