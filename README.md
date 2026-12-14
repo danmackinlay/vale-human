@@ -51,6 +51,7 @@ Suppress a rule for a passage with `<!-- vale human.ReadAs = NO -->` … `<!-- v
 
 | Rule | Level | Flags |
 |---|---|---|
+| `BareNumber` | warning | `a single number` and similar, where the kind of number should be named |
 | `ColonHeading` | warning | a colon in a heading |
 | `Exactly` | warning | `exactly` or `precisely` more than twice in a document |
 | `ExactlyWhen` | warning | `X exactly when Y` |

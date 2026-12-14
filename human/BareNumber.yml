@@ -1,0 +1,9 @@
+extends: existence
+message: "'%s': say which kind of number (real number, integer, probability) or name the quantity. 'The number of …' for a count is fine."
+level: warning
+scope: ~blockquote
+ignorecase: true
+nonword: true
+tokens:
+  # "took the utilities to a single number"; spares counts ("a number of", "the number of outcomes")
+  - '\b(?:a|one|single|another|each|this|that|the same) (?:positive |negative |nonnegative |single )?number\b(?! of\b)'
